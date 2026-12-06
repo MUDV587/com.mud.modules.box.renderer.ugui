@@ -1,0 +1,17 @@
+{
+  "name": "MUD.Modules.SelectionBox.Render.UGUI",
+  "rootNamespace": "MUD.Modules.SelectionBox.Render.UGUI",
+  "references": [
+    "MUD.Modules.SelectionBox.Core",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
