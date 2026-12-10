@@ -156,8 +156,7 @@ namespace MUD.Modules.SelectionBox.Render.UGUI
             if (_snapshot.Rect.Space == SelectionBoxSpace.WorldXZ)
             {
                 var cam = worldCamera != null ? worldCamera : Camera.main;
-                if (cam == null) return;
-                var r = _snapshot.Rect.Rect;
+                    var r = _snapshot.Rect.Rect;
                 Vector3 c0 = cam.WorldToScreenPoint(new Vector3(r.xMin, _worldY, r.yMin));
                 Vector3 c1 = cam.WorldToScreenPoint(new Vector3(r.xMax, _worldY, r.yMax));
                 screenRect = Rect.MinMaxRect(Mathf.Min(c0.x, c1.x), Mathf.Min(c0.y, c1.y), Mathf.Max(c0.x, c1.x), Mathf.Max(c0.y, c1.y));
@@ -250,6 +249,7 @@ namespace MUD.Modules.SelectionBox.Render.UGUI
         }
     }
 }
+
 
 
 
