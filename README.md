@@ -1,4 +1,4 @@
-# MUD.Modules.SelectionBox.Render.UGUI
+# MUD.Modules.SelectionBox.Renderer.UGUI
 
 Thin UGUI adapter: a `RectTransform` with a fill `Image` and an outline `Image`. Screen-space overlay; world rects are projected to screen. The outline is drawn by a procedural shader (solid, dashed, dotted, rounded corners), with a 9-slice sprite only as a fallback.
 

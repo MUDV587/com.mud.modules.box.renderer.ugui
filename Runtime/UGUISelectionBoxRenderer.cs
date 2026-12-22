@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace MUD.Modules.SelectionBox.Render.UGUI
+namespace MUD.Modules.SelectionBox.Renderer.UGUI
 {
     /// <summary>
     /// Thin UGUI adapter: a <see cref="RectTransform"/> + fill <see cref="Image"/> + outline <see cref="Image"/>.

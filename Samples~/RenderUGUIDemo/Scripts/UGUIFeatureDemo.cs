@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using MUD.Modules.SelectionBox;
 using MUD.Modules.SelectionBox.Input.Legacy;
-using MUD.Modules.SelectionBox.Render.UGUI;
+using MUD.Modules.SelectionBox.Renderer.UGUI;
 
 namespace MUD.Modules.SelectionBox.Samples.RenderUGUI {
     [DisallowMultipleComponent]
