@@ -1,8 +1,8 @@
 {
-  "name": "MUD.Modules.SelectionBox.Renderer.UGUI",
-  "rootNamespace": "MUD.Modules.SelectionBox.Renderer.UGUI",
+  "name": "MUD.Modules.Box.Renderer.UGUI",
+  "rootNamespace": "MUD.Modules.Box.Renderer.UGUI",
   "references": [
-    "MUD.Modules.SelectionBox.Core",
+    "MUD.Modules.Box.Core",
     "UnityEngine.UI"
   ],
   "includePlatforms": [],

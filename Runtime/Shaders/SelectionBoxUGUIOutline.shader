@@ -57,7 +57,7 @@ Shader "MUD/SelectionBox/UGUIOutline"
             #pragma target 2.0
             #include "UnityCG.cginc"
             #include "UnityUI.cginc"
-            #include "Packages/com.mud.modules.selectionbox.core/Runtime/Shaders/SelectionBoxOutline.cginc"
+            #include "Packages/com.mud.modules.box.core/Runtime/Shaders/SelectionBoxOutline.cginc"
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #pragma multi_compile_local _ UNITY_UI_ALPHACLIP
 

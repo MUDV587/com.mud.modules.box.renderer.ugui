@@ -1,9 +1,9 @@
 {
-    "name": "MUD.Modules.SelectionBox.Renderer.UGUI.Tests",
-    "rootNamespace": "MUD.Modules.SelectionBox.Renderer.UGUI.Tests",
+    "name": "MUD.Modules.Box.Renderer.UGUI.Tests",
+    "rootNamespace": "MUD.Modules.Box.Renderer.UGUI.Tests",
     "references": [
-        "MUD.Modules.SelectionBox.Renderer.UGUI",
-        "MUD.Modules.SelectionBox.Core",
+        "MUD.Modules.Box.Renderer.UGUI",
+        "MUD.Modules.Box.Core",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

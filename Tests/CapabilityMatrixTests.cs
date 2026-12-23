@@ -2,54 +2,54 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
-using MUD.Modules.SelectionBox;
+using MUD.Modules.Box;
 
-namespace MUD.Modules.SelectionBox.Renderer.UGUI.Tests
+namespace MUD.Modules.Box.Renderer.UGUI.Tests
 {
     public sealed class CapabilityMatrixTests
     {
         private const BindingFlags PrivateInstance = BindingFlags.NonPublic | BindingFlags.Instance;
 
-        private static SelectionBoxSnapshot VisibleWorldSnapshot()
-            => new SelectionBoxSnapshot
+        private static BoxSnapshot VisibleWorldSnapshot()
+            => new BoxSnapshot
             {
-                Rect = new SelectionBoxRectData { State = SelectionBoxState.Dragging, Space = SelectionBoxSpace.WorldXZ, Rect = new Rect(-1f, -1f, 2f, 2f) },
-                Style = SelectionBoxStyle.DefaultWorld,
-                Layering = SelectionBoxLayering.Default,
+                Rect = new BoxRectData { State = BoxState.Dragging, Space = BoxSpace.WorldXZ, Rect = new Rect(-1f, -1f, 2f, 2f) },
+                Style = BoxStyle.DefaultWorld,
+                Layering = BoxLayering.Default,
             };
 
         [Test]
         public void Supports_Exact_Matrix()
         {
             var go = new GameObject("SelectionBoxCapabilityTest");
-            var r = go.AddComponent<UGUISelectionBoxRenderer>();
+            var r = go.AddComponent<UGUIBoxRenderer>();
             try
             {
                 var expected = new[]
                 {
-                    SelectionBoxFeature.Screen,
-                    SelectionBoxFeature.WorldXZ,
-                    SelectionBoxFeature.Fill,
-                    SelectionBoxFeature.Stroke,
-                    SelectionBoxFeature.ScreenPixelStroke,
-                    SelectionBoxFeature.WorldUnitStroke,
-                    SelectionBoxFeature.Layering,
-                    SelectionBoxFeature.NineSlice,
-                    SelectionBoxFeature.DashedStroke,
-                    SelectionBoxFeature.AnimatedDash,
-                    SelectionBoxFeature.CornerRadius,
-                    SelectionBoxFeature.DashShape,
-                    SelectionBoxFeature.StrokeOffset,
+                    BoxFeature.Screen,
+                    BoxFeature.WorldXZ,
+                    BoxFeature.Fill,
+                    BoxFeature.Stroke,
+                    BoxFeature.ScreenPixelStroke,
+                    BoxFeature.WorldUnitStroke,
+                    BoxFeature.Layering,
+                    BoxFeature.NineSlice,
+                    BoxFeature.DashedStroke,
+                    BoxFeature.AnimatedDash,
+                    BoxFeature.CornerRadius,
+                    BoxFeature.DashShape,
+                    BoxFeature.StrokeOffset,
                 };
 
-                foreach (SelectionBoxFeature f in System.Enum.GetValues(typeof(SelectionBoxFeature)))
+                foreach (BoxFeature f in System.Enum.GetValues(typeof(BoxFeature)))
                 {
-                    if (f == SelectionBoxFeature.None) continue;
+                    if (f == BoxFeature.None) continue;
                     bool want = System.Array.IndexOf(expected, f) >= 0;
                     Assert.AreEqual(want, r.Supports(f), f.ToString());
                 }
 
-                Assert.IsTrue(r.Supports(SelectionBoxFeature.Screen | SelectionBoxFeature.Stroke));
+                Assert.IsTrue(r.Supports(BoxFeature.Screen | BoxFeature.Stroke));
             }
             finally { Object.DestroyImmediate(go); }
         }
@@ -57,15 +57,15 @@ namespace MUD.Modules.SelectionBox.Renderer.UGUI.Tests
         [Test]
         public void Visibility_Follows_Snapshot_And_SetVisible_Gate()
         {
-            var go = new GameObject("UGUISelectionBoxRendererTest");
-            var r = go.AddComponent<UGUISelectionBoxRenderer>();
+            var go = new GameObject("UGUIBoxRendererTest");
+            var r = go.AddComponent<UGUIBoxRenderer>();
             try
             {
-                var visible = new SelectionBoxSnapshot
+                var visible = new BoxSnapshot
                 {
-                    Rect = new SelectionBoxRectData { State = SelectionBoxState.Dragging, Space = SelectionBoxSpace.Screen, Rect = new Rect(0f, 0f, 10f, 10f) },
-                    Style = SelectionBoxStyle.DefaultScreen,
-                    Layering = SelectionBoxLayering.Default,
+                    Rect = new BoxRectData { State = BoxState.Dragging, Space = BoxSpace.Screen, Rect = new Rect(0f, 0f, 10f, 10f) },
+                    Style = BoxStyle.DefaultScreen,
+                    Layering = BoxLayering.Default,
                 };
                 Assert.IsFalse(r.IsSupported);
                 Assert.IsFalse(r.IsVisible);
@@ -75,7 +75,7 @@ namespace MUD.Modules.SelectionBox.Renderer.UGUI.Tests
                 Assert.IsFalse(r.IsVisible);
                 r.SetVisible(true);
                 Assert.IsTrue(r.IsVisible);
-                r.Apply(SelectionBoxSnapshot.Hidden);
+                r.Apply(BoxSnapshot.Hidden);
                 Assert.IsFalse(r.IsVisible);
                 r.SetVisible(true);
                 Assert.IsFalse(r.IsVisible);
@@ -86,13 +86,13 @@ namespace MUD.Modules.SelectionBox.Renderer.UGUI.Tests
         [Test]
         public void LateUpdate_Refreshes_WorldRect_AfterCameraMoves()
         {
-            var host = new GameObject("UGUISelectionBoxRendererRefreshTest");
-            var canvasGo = new GameObject("UGUISelectionBoxRendererRefreshTestCanvas", typeof(RectTransform), typeof(Canvas));
-            var camGo = new GameObject("UGUISelectionBoxRendererRefreshTestCamera");
-            var rootGo = new GameObject("UGUISelectionBoxRendererRefreshTestRoot", typeof(RectTransform));
-            var fillGo = new GameObject("UGUISelectionBoxRendererRefreshTestFill", typeof(RectTransform), typeof(Image));
-            var outlineGo = new GameObject("UGUISelectionBoxRendererRefreshTestOutline", typeof(RectTransform), typeof(Image));
-            var r = host.AddComponent<UGUISelectionBoxRenderer>();
+            var host = new GameObject("UGUIBoxRendererRefreshTest");
+            var canvasGo = new GameObject("UGUIBoxRendererRefreshTestCanvas", typeof(RectTransform), typeof(Canvas));
+            var camGo = new GameObject("UGUIBoxRendererRefreshTestCamera");
+            var rootGo = new GameObject("UGUIBoxRendererRefreshTestRoot", typeof(RectTransform));
+            var fillGo = new GameObject("UGUIBoxRendererRefreshTestFill", typeof(RectTransform), typeof(Image));
+            var outlineGo = new GameObject("UGUIBoxRendererRefreshTestOutline", typeof(RectTransform), typeof(Image));
+            var r = host.AddComponent<UGUIBoxRenderer>();
             var canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var cam = camGo.AddComponent<Camera>();
@@ -107,7 +107,7 @@ namespace MUD.Modules.SelectionBox.Renderer.UGUI.Tests
             var outline = outlineGo.GetComponent<Image>();
             try
             {
-                var t = typeof(UGUISelectionBoxRenderer);
+                var t = typeof(UGUIBoxRenderer);
                 t.GetField("targetCanvas", PrivateInstance).SetValue(r, canvas);
                 t.GetField("root", PrivateInstance).SetValue(r, root);
                 t.GetField("fillImage", PrivateInstance).SetValue(r, fill);
@@ -134,13 +134,13 @@ namespace MUD.Modules.SelectionBox.Renderer.UGUI.Tests
         [Test]
         public void Dispose_DoesNotDestroyHost_And_RestoresImages()
         {
-            var host = new GameObject("UGUISelectionBoxRendererDisposeTest");
-            var canvasGo = new GameObject("UGUISelectionBoxRendererDisposeTestCanvas", typeof(RectTransform), typeof(Canvas));
-            var camGo = new GameObject("UGUISelectionBoxRendererDisposeTestCamera");
-            var rootGo = new GameObject("UGUISelectionBoxRendererDisposeTestRoot", typeof(RectTransform));
-            var fillGo = new GameObject("UGUISelectionBoxRendererDisposeTestFill", typeof(RectTransform), typeof(Image));
-            var outlineGo = new GameObject("UGUISelectionBoxRendererDisposeTestOutline", typeof(RectTransform), typeof(Image));
-            var r = host.AddComponent<UGUISelectionBoxRenderer>();
+            var host = new GameObject("UGUIBoxRendererDisposeTest");
+            var canvasGo = new GameObject("UGUIBoxRendererDisposeTestCanvas", typeof(RectTransform), typeof(Canvas));
+            var camGo = new GameObject("UGUIBoxRendererDisposeTestCamera");
+            var rootGo = new GameObject("UGUIBoxRendererDisposeTestRoot", typeof(RectTransform));
+            var fillGo = new GameObject("UGUIBoxRendererDisposeTestFill", typeof(RectTransform), typeof(Image));
+            var outlineGo = new GameObject("UGUIBoxRendererDisposeTestOutline", typeof(RectTransform), typeof(Image));
+            var r = host.AddComponent<UGUIBoxRenderer>();
             var canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var cam = camGo.AddComponent<Camera>();
@@ -155,7 +155,7 @@ namespace MUD.Modules.SelectionBox.Renderer.UGUI.Tests
             var outline = outlineGo.GetComponent<Image>();
             try
             {
-                var t = typeof(UGUISelectionBoxRenderer);
+                var t = typeof(UGUIBoxRenderer);
                 t.GetField("targetCanvas", PrivateInstance).SetValue(r, canvas);
                 t.GetField("root", PrivateInstance).SetValue(r, root);
                 t.GetField("fillImage", PrivateInstance).SetValue(r, fill);
