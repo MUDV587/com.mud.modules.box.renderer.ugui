@@ -68,15 +68,22 @@ namespace MUD.Modules.Box.Renderer.UGUI
 
         private bool IsCurrentlyVisible => _visible && _snapshot.IsVisible;
 
-        public bool IsSupported => targetCanvas != null && root != null && fillImage != null && outlineImage != null;
+        public bool IsSupported => ResolveCanvas() != null && root != null && fillImage != null && outlineImage != null;
+
+        private Canvas ResolveCanvas()
+        {
+            if (targetCanvas == null)
+                targetCanvas = root != null ? root.GetComponentInParent<Canvas>() : GetComponentInParent<Canvas>();
+            return targetCanvas;
+        }
         public bool IsVisible => IsCurrentlyVisible;
         public bool Supports(BoxFeature feature) => (Features & feature) == feature;
 
         private void OnEnable()
         {
+            ApplyVisibility();
             if (IsCurrentlyVisible && IsSupported)
             {
-                ApplyVisibility();
                 ApplyRect();
                 ApplyVisuals();
                 SetLayering(_snapshot.Layering);
@@ -95,8 +102,9 @@ namespace MUD.Modules.Box.Renderer.UGUI
 
         private void LateUpdate()
         {
-            if (!IsCurrentlyVisible || !IsSupported) return;
+            if (!IsCurrentlyVisible) return;
             ApplyVisibility();
+            if (!IsSupported) return;
             ApplyRect();
             ApplyVisuals();
         }
@@ -306,7 +314,7 @@ namespace MUD.Modules.Box.Renderer.UGUI
                 outlineImage.transform.SetAsLastSibling();
             if (!strokeVisible) return;
 
-            if (_nineSliceSprite != null)
+            if (_nineSliceSprite != null && style.LineMode == BoxLineMode.Solid)
             {
                 outlineImage.material = _baseOutlineMaterial;
                 outlineImage.sprite = BuildNineSliceSprite();

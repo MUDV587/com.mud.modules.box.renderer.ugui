@@ -1,23 +1,29 @@
 {
   "name": "com.mud.modules.box.renderer.ugui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "MUD.Modules.Box.Renderer.UGUI",
   "description": "UGUI-based SelectionBox renderer. Supports screen overlay, 9-slice borders, and custom VertexHelper graphic mode.",
   "unity": "2022.3",
   "license": "MIT",
   "dependencies": {
-    "com.mud.modules.box.core": "0.1.0"
+    "com.mud.modules.box.core": "0.2.0"
   },
-  "author": {
-    "name": "MUD",
-    "email": "1071458987@qq.com",
-    "url": "https://github.com/MUDV587"
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MUDV587/com.mud.modules.box.renderer.ugui.git"
   },
+  "changelogUrl": "https://github.com/MUDV587/com.mud.modules.box.renderer.ugui/blob/master/CHANGELOG.md",
+  "licensesUrl": "https://github.com/MUDV587/com.mud.modules.box.renderer.ugui/blob/master/LICENSE",
   "samples": [
     {
       "displayName": "MUD.Modules.Box.Renderer.UGUI Demo",
       "description": "Feature demo for MUD.Modules.Box.Renderer.UGUI. Use with SelectionBox core driver/input/renderer setup.",
       "path": "Samples~/RenderUGUIDemo"
     }
-  ]
+  ],
+  "author": {
+    "name": "MUD",
+    "email": "1071458987@qq.com",
+    "url": "https://github.com/MUDV587"
+  }
 }

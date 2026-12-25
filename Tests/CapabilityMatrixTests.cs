@@ -132,6 +132,42 @@ namespace MUD.Modules.Box.Renderer.UGUI.Tests
         }
 
         [Test]
+        public void OnEnable_Deactivates_Root_While_Hidden()
+        {
+            var host = new GameObject("UGUIBoxRendererEnableTest");
+            var canvasGo = new GameObject("UGUIBoxRendererEnableTestCanvas", typeof(RectTransform), typeof(Canvas));
+            var rootGo = new GameObject("UGUIBoxRendererEnableTestRoot", typeof(RectTransform));
+            var fillGo = new GameObject("UGUIBoxRendererEnableTestFill", typeof(RectTransform), typeof(Image));
+            var outlineGo = new GameObject("UGUIBoxRendererEnableTestOutline", typeof(RectTransform), typeof(Image));
+            var r = host.AddComponent<UGUIBoxRenderer>();
+            var canvas = canvasGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            rootGo.transform.SetParent(canvasGo.transform, false);
+            fillGo.transform.SetParent(rootGo.transform, false);
+            outlineGo.transform.SetParent(rootGo.transform, false);
+            var root = rootGo.GetComponent<RectTransform>();
+            try
+            {
+                var t = typeof(UGUIBoxRenderer);
+                t.GetField("targetCanvas", PrivateInstance).SetValue(r, canvas);
+                t.GetField("root", PrivateInstance).SetValue(r, root);
+                t.GetField("fillImage", PrivateInstance).SetValue(r, fillGo.GetComponent<Image>());
+                t.GetField("outlineImage", PrivateInstance).SetValue(r, outlineGo.GetComponent<Image>());
+                Assert.IsTrue(rootGo.activeSelf);
+
+                // No snapshot applied yet: enabling the renderer must deactivate the root.
+                t.GetMethod("OnEnable", PrivateInstance).Invoke(r, null);
+                Assert.IsFalse(rootGo.activeSelf);
+            }
+            finally
+            {
+                r.Dispose();
+                Object.DestroyImmediate(host);
+                Object.DestroyImmediate(canvasGo);
+            }
+        }
+
+        [Test]
         public void Dispose_DoesNotDestroyHost_And_RestoresImages()
         {
             var host = new GameObject("UGUIBoxRendererDisposeTest");
